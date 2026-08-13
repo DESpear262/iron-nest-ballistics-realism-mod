@@ -1,0 +1,30 @@
+# Binary-release repository policy: the packaged ZIP is the only player-facing
+# artifact needed to install and play the mod. Everything else in this working
+# tree is implementation, research, reference, diagnostic, or build material.
+*
+
+# Keep this policy itself.
+!.gitignore
+
+# Public project metadata and this mod's independently written source.
+!README.md
+!LICENSE
+!CHANGELOG.md
+!IronNest.RealisticBallistics.sln
+!src/
+!src/**/
+!src/**/*.cs
+!src/**/*.csproj
+!tests/
+!tests/**/
+!tests/**/*.cs
+!tests/**/*.csproj
+
+# Never publish generated build trees even though their parents are traversable.
+**/bin/
+**/obj/
+
+# Keep versioned player release archives, but not unpacked staging trees.
+!dist/
+dist/*
+!dist/*.zip

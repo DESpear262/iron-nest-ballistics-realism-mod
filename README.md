@@ -24,7 +24,9 @@ Press **F8** in game to choose a difficulty.
 - **Legacy:** untouched stock ballistics and the stock single firing solution.
 - **D1 — Newtonian:** vacuum gravity, shell/charge muzzle velocities, and low/high firing solutions.
 - **D2 — Field:** adds Mach-dependent drag, an atmosphere, wind, and launch dispersion. The calculator has perfect knowledge of conditions.
-- **D3 — Fire Control:** adds Coriolis, provisional right-hand spin drift, persistent gun/ammunition variation, and imperfect weather estimates. Observe fall of shot and correct your fire.
+- **D3 — Assisted Fire Control:** adds layered weather, Coriolis, provisional right-hand spin drift, and corrected firing bearings. The calculator knows the true conditions and weapon state, eliminating systematic bias while retaining ordinary shot dispersion.
+- **D4 — Maximum Realism:** uses the same physics as D3, but adds independent persistent barrel bias, requisition-lot variation, and imperfect weather estimates. Stock counterbattery mission durations and every subsequently scheduled impact interval are multiplied by 1.15 to represent enemy adjustment.
+- **D5 — Maximum Difficulty:** uses the complete D4 player-side model while retaining the stock game's counterbattery timing, representing presighted or preadjusted enemy artillery.
 
 The bundled 800 mm projectile profiles are research-informed engineering analogues tuned for playability. They are not claimed to be firing tables for a real weapon. Ballistics are calibrated to allow the 0-30 km ranges of the stock game, but balance and pleasant playability is not guaranteed.
 
@@ -36,6 +38,7 @@ Settings are saved to `UserData/IronNestRealisticBallistics.settings.json`. Norm
 
 - The charge indicator lights retain the stock game's exact 5 km cutovers. The calculator itself uses the selected shell's actual reachability.
 - Registration is developer tooling; it does not yet have in-world calculator controls.
+- The ballistic computer has no stock asset or control for selecting a barrel or entering observed bias corrections. D4/D5 therefore print the shared estimated solution; players must learn each barrel's persistent error by observing fall of shot and apply corrections manually.
 - The tactical battlespace is currently treated as flat and at one altitude.
 - Winds are a coherent shot-relative layered model for v1, not a georeferenced mission weather field.
 - Right-hand spin drift uses provisional terminal-drift fit, not a full yaw-of-repose model.
